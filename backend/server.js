@@ -5,7 +5,7 @@ const swaggerJsdoc = require('swagger-jsdoc');
 const db = require('./database');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -271,7 +271,11 @@ app.delete('/api/users/:id', (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-    console.log(`Swagger Docs available at http://localhost:${PORT}/api-docs`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        console.log(`Swagger Docs available at http://localhost:${PORT}/api-docs`);
+    });
+}
+
+module.exports = app;
